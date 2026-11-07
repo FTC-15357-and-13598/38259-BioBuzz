@@ -30,6 +30,7 @@ public class vision {
 
     // Get data Tag heading data. If no tage detected, return -400
     /*TODO for now, both goal tags will be looked at, in future adjust code to only use one    */
+    /*
     public double tagHeading(){
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
 
@@ -40,8 +41,11 @@ public class vision {
         }
         return -400;
     }
+
     // Get distance from tag, return -10 if not found
+     */
     /*TODO for now, both goal tags will be looked at, in future adjust code to only use one    */
+   /*
     public double tagDistance(){
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
 
@@ -52,6 +56,8 @@ public class vision {
         }
         return -10;
     }
+
+    */
     //Initialize AprilTag processor and vision portal
     public void init (){
         // Create the AprilTag processor.
