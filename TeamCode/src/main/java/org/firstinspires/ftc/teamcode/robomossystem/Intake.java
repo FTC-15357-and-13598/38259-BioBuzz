@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.robomossystem;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.utility.Constants;
 
@@ -20,12 +21,19 @@ public class Intake {
         //Define and configure hardware
         intakeMotor = myOpMode.hardwareMap.get(DcMotorEx.class,Constants.Intake.intakeMotor);
         intakeMotor.setDirection(Constants.Intake.intakeDir);
+        leftServo = myOpMode.hardwareMap.servo.get(Constants.Intake.leftFlrServo);
+        rightServo = myOpMode.hardwareMap.servo.get(Constants.Intake.rightFlrServo);
+        rightServo.setDirection(Servo.Direction.REVERSE);
+        flrArmUp();
 
     }
 
     // Declare motor with encoder and servo
 
     private static DcMotorEx intakeMotor = null;
+    //declare arm servos
+    private static Servo leftServo = null;
+    private static Servo rightServo = null;
 
     // Define a constructor that allows the OpMode to pass a reference
     private LinearOpMode myOpMode;
@@ -54,6 +62,15 @@ public class Intake {
     }
     public void intake_reverse(){
         intakeMotor.setPower(Constants.Intake.intRevPwr);
+    }
+    public void flrArmUp (){
+        leftServo.setPosition(Constants.Intake.flrArmUP);
+        rightServo.setPosition(Constants.Intake.flrArmUP);
+    }
+
+    public void  flrArmDn (){
+        leftServo.setPosition(Constants.Intake.flrArmDn);
+        rightServo.setPosition(Constants.Intake.flrArmDn);
     }
 }
 

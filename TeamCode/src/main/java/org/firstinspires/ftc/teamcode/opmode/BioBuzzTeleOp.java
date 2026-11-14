@@ -122,13 +122,13 @@ public class BioBuzzTeleOp extends LinearOpMode {
 
             // Gamepad inputs
             // run shooter if a is pressed, stop if a was released
-            if (gamepad1.a) {
+            if (gamepad2.a) {
                 shooter.shoot();
-            } else if (gamepad1.aWasReleased()) {
+            } else if (gamepad2.aWasReleased()) {
                 shooter.stop_shooting();
             }
             //run sequence on right bumper
-            if (gamepad1.right_bumper) {
+            if (gamepad2.right_bumper) {
                 shooter.runSequencer();
             } else if (gamepad1.rightBumperWasReleased()) {
                 shooter.stopSequencer();
@@ -145,6 +145,15 @@ public class BioBuzzTeleOp extends LinearOpMode {
                 intake.intake_reverse();
             } else if (gamepad1.yWasReleased()) {
                 intake.stopIntake();
+            }
+
+            //raise flower arm
+            if (gamepad2.dpadUpWasPressed()){
+                intake.flrArmUp();
+            }
+            //lower flower arm
+            if (gamepad2.dpadDownWasPressed()){
+                intake.flrArmDn();
             }
 
             //Reset Yaw of IMU for FC drive if Driver hits back

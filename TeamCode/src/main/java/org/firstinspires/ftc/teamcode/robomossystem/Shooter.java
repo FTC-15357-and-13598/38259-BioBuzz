@@ -43,7 +43,7 @@ public class Shooter {
 
     public void periodic(){
 
-        shootAtSpd = (Shooter.getVelocity() >Constants.Shooter.shootLimit);
+        shootAtSpd = (Shooter.getVelocity() >Constants.Shooter.shootLimit && Shooter.getVelocity() <Constants.Shooter.shootLimitHigh);
         myOpMode.telemetry.addData("shooter speed", Shooter.getVelocity());
     }
 

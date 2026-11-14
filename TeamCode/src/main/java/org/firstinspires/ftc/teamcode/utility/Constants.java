@@ -17,7 +17,7 @@ public class Constants {
         public static final String MOTOR_LF = "DT-LF";
         public static final DcMotorSimple.Direction LF_Direction =DcMotorSimple.Direction.FORWARD;
         public static final String MOTOR_LB = "DT-LR";
-        public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.REVERSE;
+        public static final DcMotorSimple.Direction LB_Direction =DcMotorSimple.Direction.FORWARD ;
         public static final String MOTOR_RF = "DT-RF";
         public static final DcMotorSimple.Direction RF_Direction =DcMotorSimple.Direction.REVERSE;
         public static final String MOTOR_RB = "DT-RR";
@@ -55,7 +55,7 @@ public class Constants {
         public static final String Otos ="sensor_otos"; // Define Devicename for Otos
 
         //Todo define starting linear and angular scalers, offset on robot and starting pose
-        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,-90); // Offset for Otos mounting on robot
+        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,90); // Offset for Otos mounting on robot
         public static final double linearScaler = 1.02;
         public static final double angularScaler = 1.0;
 
@@ -76,10 +76,10 @@ public class Constants {
         public static final String seqMotor = "Sequencer";
         public static final DcMotor.Direction SeqDirec = com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
 
-        public static final double shootPower         =0.47;
+        public static final double shootPower         =0.5;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1150;
-
+        public static final int shootLimit = 1240;
+        public static final int shootLimitHigh = 1550;
         public static final double seqPwr          =0.5;
         public static final double seqReversePwr       =-0.2;
 
@@ -90,6 +90,10 @@ public class Constants {
         public static final DcMotorSimple.Direction intakeDir = DcMotorSimple.Direction.REVERSE;
         public static final double intakePower = 1.0;
         public static final double intRevPwr = -0.4;
+        public static final String leftFlrServo = "intake_left_servo";
+        public static final String rightFlrServo = "intake_right_servo";
+        public static final double flrArmUP = .41;
+        public static final double flrArmDn = .33; //Was 0.335
     }
     public static final class Telemetry {
         public static final boolean showTelemetry       =true;
