@@ -281,8 +281,8 @@ public class MoMoreBotsDrivetrain {
         while (myOpMode.opModeIsActive() && periodic()){
 
             // implement desired axis powers
-            //moveRobotFCAuto(xController.getOutput(otosXPostion), yController.getOutput(otosYPostion), headingController.getOutput(heading));
-            moveRobotFCAuto(yController.getOutput(otosYPostion), xController.getOutput(otosXPostion), headingController.getOutput(otosHead));
+            moveRobotFCAuto(xController.getOutput(otosXPostion), yController.getOutput(otosYPostion), headingController.getOutput(otosHead));
+            //moveRobotFCAuto(yController.getOutput(otosYPostion), xController.getOutput(otosXPostion), headingController.getOutput(otosHead));
 
 
             myOpMode.telemetry.addData("x output",xController.getOutput(otosXPostion));
@@ -293,6 +293,9 @@ public class MoMoreBotsDrivetrain {
             myOpMode.telemetry.addData("In Pos x",xController.inPosition);
             myOpMode.telemetry.addData("In Pos y",yController.inPosition);
             myOpMode.telemetry.addData("In Pos h",headingController.inPosition);
+            myOpMode.telemetry.addData("X SP",xPostion);
+            myOpMode.telemetry.addData("Y SP",yPostion);
+            myOpMode.telemetry.addData("H SP",direction);
             myOpMode.telemetry.update();
 
             // Time to exit?

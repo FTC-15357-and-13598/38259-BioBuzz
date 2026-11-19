@@ -33,19 +33,19 @@ public class Constants {
         // Position Tuning constants
         // TODO Tune gains and accels for robot. Currnently moves in an odd rhomboid way.
 
-        public static final double X_GAIN          = 0.025;    // Strength of axial position control
+        public static final double X_GAIN          = -0.09;    // Strength of axial position control
         public static final double X_ACCEL         = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double X_TOLERANCE     = 1.5;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double X_DEADBAND      = 0.2;     // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
         public static final double X_MAX_AUTO      = 0.9;     // "default" Maximum Axial power limit during autonomous
 
-        public static final double Y_GAIN         = -0.025;    // Strength of lateral position control
+        public static final double Y_GAIN         = -0.09;    // Strength of lateral position control
         public static final double Y_ACCEL        = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double Y_TOLERANCE    = 1.5;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double Y_DEADBAND     = 0.2;     // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
         public static final double Y_MAX_AUTO     = 0.9;     // "default" Maximum Lateral power limit during autonomous
 
-        public static final double HEADING_GAIN            = -0.025;    // Strength of Yaw position control
+        public static final double HEADING_GAIN            = 0.015;    // Strength of Yaw position control
         public static final double HEADING_ACCEL           = 1000;  //previously 50   // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
         public static final double HEADING_TOLERANCE       = 3.0;     // Controller is is "inPosition" if position error is < +/- this amount
         public static final double HEADING_DEADBAND        = 0.5;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
@@ -55,16 +55,16 @@ public class Constants {
         public static final String Otos ="sensor_otos"; // Define Devicename for Otos
 
         //Todo define starting linear and angular scalers, offset on robot and starting pose
-        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,90); // Offset for Otos mounting on robot
-        public static final double linearScaler = 1.02;
+        public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,180); // Offset for Otos mounting on robot
+        public static final double linearScaler = 1.26;
         public static final double angularScaler = 1.0;
 
         public static final SparkFunOTOS.Pose2D R1 = new SparkFunOTOS.Pose2D(36,19,180.0); // Starting position red 1
         public static final SparkFunOTOS.Pose2D R2 = new SparkFunOTOS.Pose2D(36,29,180.0); // Starting position red 2
         public static final SparkFunOTOS.Pose2D R3 = new SparkFunOTOS.Pose2D(36,39,180.0); // Starting position red 3
-        public static final SparkFunOTOS.Pose2D B1 = new SparkFunOTOS.Pose2D(36,19,180.0); // Starting position blue 1
-        public static final SparkFunOTOS.Pose2D B2 = new SparkFunOTOS.Pose2D(36,29,180.0); // Starting position blue 2
-        public static final SparkFunOTOS.Pose2D B3 = new SparkFunOTOS.Pose2D(36,39,180.0); // Starting position blue 3
+        public static final SparkFunOTOS.Pose2D B1 = new SparkFunOTOS.Pose2D(136,56,-90.0); // Starting position blue 1
+        public static final SparkFunOTOS.Pose2D B2 = new SparkFunOTOS.Pose2D(133,34,-110); // Starting position blue 2
+        public static final SparkFunOTOS.Pose2D B3 = new SparkFunOTOS.Pose2D(8.5,63,90.0); // Starting position blue 3
 
         public static final double alignGain = 0.1; //gain for auto align
     }
@@ -78,7 +78,7 @@ public class Constants {
 
         public static final double shootPower         =0.5;
         public static final double shooterBackUpPower =-0.2;
-        public static final int shootLimit = 1240;
+        public static final int shootLimit = 1230;
         public static final int shootLimitHigh = 1550;
         public static final double seqPwr          =0.5;
         public static final double seqReversePwr       =-0.2;
