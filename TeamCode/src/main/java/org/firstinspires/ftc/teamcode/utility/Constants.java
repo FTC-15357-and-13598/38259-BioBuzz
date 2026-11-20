@@ -56,7 +56,7 @@ public class Constants {
 
         //Todo define starting linear and angular scalers, offset on robot and starting pose
         public static final SparkFunOTOS.Pose2D offset = new SparkFunOTOS.Pose2D(0,0,180); // Offset for Otos mounting on robot
-        public static final double linearScaler = 1.26;
+        public static final double linearScaler = 1.027;
         public static final double angularScaler = 1.0;
 
         public static final SparkFunOTOS.Pose2D R1 = new SparkFunOTOS.Pose2D(36,19,180.0); // Starting position red 1
