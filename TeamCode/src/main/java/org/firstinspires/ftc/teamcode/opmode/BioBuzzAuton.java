@@ -143,7 +143,7 @@ public class BioBuzzAuton extends LinearOpMode {
                 case 1: //first position 1
                     shooter.shoot();
                     waitTimer.reset();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 2;
                     }
                     break;  //every one must have break
@@ -155,7 +155,7 @@ public class BioBuzzAuton extends LinearOpMode {
                     break;  //every one must have break
                 case 3: //waiting to shoot second ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 4;
                     }
                     break;  //every one must have break
@@ -172,7 +172,7 @@ public class BioBuzzAuton extends LinearOpMode {
                     break;  //every one must have break
                 case 5: //waiting to shoot third ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 6;
                     }
                     break;  //every one must have break
@@ -188,7 +188,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 7: //waiting to shoot fourth ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 8;
                     }
                     break;  //every one must have break
@@ -214,7 +214,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 40: //first position 1
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                     step = 41;
                     }
                 break;  //every one must have break
@@ -228,7 +228,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 42: //waiting to shoot second ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 43;
                     }
                     break;  //every one must have break
@@ -243,7 +243,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 44: //waiting to shoot third ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 45;
                     }
                     break;  //every one must have break
@@ -257,7 +257,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 46: //waiting to shoot fourth ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 47;
                     }
                     break;  //every one must have break
@@ -290,7 +290,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 82: //first position 1
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 83;
                     }
                     break;  //every one must have break
@@ -304,7 +304,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 84: //waiting to shoot second ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 85;
                     }
                     break;  //every one must have break
@@ -319,7 +319,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 86: //waiting to shoot third ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 87;
                     }
                     break;  //every one must have break
@@ -333,7 +333,7 @@ public class BioBuzzAuton extends LinearOpMode {
 
                 case 88: //waiting to shoot fourth ball
                     shooter.shoot();
-                    if (shooter.shootAtSpd) {
+                    if (shooter.pollenDropped) {
                         step = 89;
                     }
                     break;  //every one must have break

@@ -3,7 +3,11 @@ package org.firstinspires.ftc.teamcode.robomossystem;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.SwitchableLight;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.utility.Constants;
 
 // Create class for intake and shooter subsystem
@@ -23,12 +27,23 @@ public class Shooter {
         Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         sequencer = (DcMotor) myOpMode.hardwareMap.get(Constants.Shooter.seqMotor);
         sequencer.setDirection(Constants.Shooter.SeqDirec);
+        colorSensor = myOpMode.hardwareMap.get(NormalizedColorSensor.class, Constants.Shooter.colorID);
+        if (colorSensor instanceof SwitchableLight) {
+            ((SwitchableLight)colorSensor).enableLight(true);
+        }
+
+        shot = false;
+        pollenDropped = false;
+        pollenDropLst = false;
+        shootAtSpdLst = false;
     }
+
 
     // Declare motor with encoder and servo
 
     private static DcMotorEx Shooter = null;
     private static DcMotor sequencer = null;
+    private static NormalizedColorSensor colorSensor = null;
 
     // Define a constructor that allows the OpMode to pass a reference
     private LinearOpMode myOpMode;
@@ -39,12 +54,27 @@ public class Shooter {
      * class which sends items telemetry or the dashboard
     **/
 
-    public boolean shootAtSpd;
+    public boolean shootAtSpd, shootAtSpdLst, shot;
+    public boolean pollenDrop, pollenDropLst, pollenDropped;
 
     public void periodic(){
 
         shootAtSpd = (Shooter.getVelocity() >Constants.Shooter.shootLimit && Shooter.getVelocity() <Constants.Shooter.shootLimitHigh);
         myOpMode.telemetry.addData("shooter speed", Shooter.getVelocity());
+        myOpMode.telemetry.addData("shootlimit", Constants.Shooter.shootLimit);
+        myOpMode.telemetry.addData("PollenDropped", pollenDropped);
+        myOpMode.telemetry.addData("shot",shot);
+        if (!shootAtSpd && shootAtSpdLst){
+            shot = true;
+        }
+        shootAtSpdLst = shootAtSpd;
+
+        //pollenDrop
+        pollenDrop = (((DistanceSensor) colorSensor).getDistance(DistanceUnit.CM) < Constants.Shooter.triggerDistance);
+        if (pollenDrop && !pollenDropLst){
+            pollenDropped = true;
+        }
+        pollenDropLst = pollenDrop;
     }
 
     public void runSequencer (){
@@ -85,11 +115,16 @@ public class Shooter {
     //run shooter,run sequencer if at speed
     public void shoot(){
         runShooter();
-        if (shootAtSpd) {
+        if (shootAtSpd && !pollenDropped) {
             runSequencer();
         }
         else {
             stopSequencer();
+        }
+        if (shot) {
+            shot = false;
+            pollenDropped = false;
+
         }
     }
 }
