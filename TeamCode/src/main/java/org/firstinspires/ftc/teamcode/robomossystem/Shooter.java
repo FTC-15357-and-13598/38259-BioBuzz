@@ -103,8 +103,8 @@ public class Shooter {
     }
 
     public void stopShooter(){
-        Shooter.setPower(0.0);
-        myOpMode.telemetry.addData("Shooter Power",0.0);
+        Shooter.setPower(Constants.Shooter.shootPower);
+        myOpMode.telemetry.addData("Shooter Power",Constants.Shooter.shootPower);
     }
 
     public void stop_shooting(){
