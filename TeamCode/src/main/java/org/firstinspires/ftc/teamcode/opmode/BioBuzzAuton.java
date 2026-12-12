@@ -208,7 +208,7 @@ public class BioBuzzAuton extends LinearOpMode {
                     intake.stopIntake();
                     drivetrain.gotoPosition(126,56,-90,0.3,.0);
                     drivetrain.gotoPosition(116,36,-90,0.3,.0);
-                    drivetrain.gotoPosition(53,12,-90,0.3,.5);
+                    drivetrain.gotoPosition(50,12,-90,0.3,.5);
                     step = 200;
                     break;  //every one must have break
 
@@ -286,6 +286,9 @@ public class BioBuzzAuton extends LinearOpMode {
                     if (vision.hasCell(alliance)){
                         step =82;
                     }
+                    if (waitTimer.seconds() > 20.0){
+                        step=90;
+                    }
                     break;  //every one must have break
 
                 case 82: //first position 1
@@ -349,7 +352,7 @@ public class BioBuzzAuton extends LinearOpMode {
                     shooter.stopShooter();
                     intake.stopIntake();
                     drivetrain.gotoPosition(20,63,90,0.3,.0);
-                    drivetrain.gotoPosition(20,16,90,0.3,.5);
+                    drivetrain.gotoPosition(20,18,90,0.3,.5);
                     step = 200;
                     break;  //every one must have break
 
